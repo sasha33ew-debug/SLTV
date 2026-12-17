@@ -1,27 +1,211 @@
-SL
-SLTV RANKING
-CS2 · VALVE CORP.
-Рейтинг
-Турниры
-Матчи
-Система
-OFFICIAL PLAYER RANKING
-SLTV WORLD RANKING
-Независимый рейтинг игроков CS2. Очки начисляются за результаты матчей и выступления на турнирах.
-SEASON 1 · 2026
-Игроков в рейтинге
-6
-Сыграно матчей
-0
-Очки лидера
-0
-Текущий рейтинг SLTV
-Все начинают с 0 очков
-#
-ИГРОК
-ОЧКИ
-МАТЧИ
-W–L
 
-SLTV · CS2 · VALVE CORP. — фанатский независимый рейтинг, не связан с Valve или HLTV.
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANYA-LYX TV | CS2 Ranking</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d16;color:#f2f5fc;font-family:Arial,sans-serif}
+header{background:#101827;border-bottom:1px solid #26334a;padding:25px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#55aaff}
+.logo span{color:white}
+header small{color:#8293aa}
+main{max-width:1150px;margin:35px auto;padding:0 18px}
+.hero{background:linear-gradient(120deg,#142c4c,#101827 70%);border:1px solid #29466b;border-radius:16px;padding:30px;margin-bottom:25px}
+.hero h1{font-size:30px;margin:0 0 10px}
+.hero p{color:#a7b9d1;margin:0}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0}
+.tabs button,.action{background:#172438;color:#c5d5e9;border:1px solid #30445e;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
+.tabs button.active,.action.primary{background:#1676d2;color:white;border-color:#1676d2}
+.panel{background:#101827;border:1px solid #26364d;border-radius:13px;padding:22px;margin-bottom:20px}
+h2{font-size:21px;margin:0 0 20px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:#8296b2;font-size:12px;text-transform:uppercase;padding:14px 10px;border-bottom:1px solid #2a394f}
+td{padding:16px 10px;border-bottom:1px solid #202e42}
+tr:last-child td{border-bottom:0}
+.rank{color:#56aaff;font-weight:bold;width:45px}
+.nickname{font-weight:bold}
+.points{font-weight:bold;color:#58b5ff}
+.muted{color:#8596ad}
+input,select{background:#0b1422;color:white;border:1px solid #34465e;border-radius:7px;padding:11px;width:100%;margin:7px 0 13px}
+button{font-family:inherit}
+.action{margin:4px 3px 4px 0}
+.section{display:none}
+.section.active{display:block}
+footer{text-align:center;color:#61738d;padding:30px;font-size:12px}
+@media(max-width:600px){header{padding:20px}.hero h1{font-size:24px}.panel{padding:13px}th,td{padding:12px 6px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">SANYA-LYX <span>TV</span></div>
+ <small>COUNTER-STRIKE 2 RANKING</small>
+</header>
+
+<main>
+ <div class="hero">
+  <h1>CS2 WORLD RANKING</h1>
+  <p>Официальный рейтинг игроков SANYA-LYX TV</p>
+ </div>
+
+ <div class="tabs">
+  <button class="active" onclick="showTab('rating',this)">Рейтинг</button>
+  <button onclick="showTab('tournaments',this)">Турниры</button>
+  <button onclick="showTab('matches',this)">Матчи</button>
+  <button onclick="showTab('system',this)">Система</button>
+ </div>
+
+ <section id="rating" class="section active">
+  <div class="panel">
+   <h2>🏆 Мировой рейтинг</h2>
+   <table>
+    <thead><tr><th>#</th><th>Игрок</th><th>Никнейм</th><th>Очки</th></tr></thead>
+    <tbody id="players"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section id="tournaments" class="section">
+  <div class="panel">
+   <h2>Турниры</h2>
+   <div id="tournamentList" class="muted">Пока турниров нет.</div>
+   <div id="adminTournament" style="display:none">
+    <input id="tName" placeholder="Название турнира">
+    <select id="tLevel">
+     <option value="1">Open</option>
+     <option value="1.25">Masters</option>
+     <option value="1.5">Championship</option>
+    </select>
+    <button class="action primary" onclick="addTournament()">Создать турнир</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="matches" class="section">
+  <div class="panel">
+   <h2>Результаты матчей</h2>
+   <div id="matchList" class="muted">Матчей пока нет.</div>
+   <div id="adminMatch" style="display:none">
+    <select id="winner"></select>
+    <select id="loser"></select>
+    <select id="matchTournament"></select>
+    <button class="action primary" onclick="addMatch()">Добавить матч</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="system" class="section">
+  <div class="panel">
+   <h2>Система рейтинга SLTV</h2>
+   <p>Победа: (5 + 20 × S) × T</p>
+   <p>Поражение: 5 × T</p>
+   <p>S = сила соперника, T = уровень турнира.</p>
+   <p class="muted">За поражение очки не снимаются.</p>
+   <hr style="border-color:#26364d;margin:22px 0">
+   <h2>Администрирование</h2>
+   <input id="adminPass" type="password" placeholder="Пароль администратора">
+   <button class="action primary" onclick="login()">Войти</button>
+   <button class="action" onclick="logout()">Выйти</button>
+   <p id="adminStatus" class="muted">Режим просмотра</p>
+   <button class="action" onclick="exportData()">Экспорт данных</button>
+  </div>
+ </section>
+</main>
+<footer>SANYA-LYX TV © 2026 · CS2 RANKING SYSTEM</footer>
+
+<script>
+const initialPlayers=[
+ {id:"leonid",name:"Leonid Gilmanov",nick:"younzed",points:0},
+ {id:"rustam",name:"Rustam Nasretdinov",nick:"",points:0},
+ {id:"alex",name:"Aleksandr Tokarev",nick:"s3nn1k",points:0},
+ {id:"amir",name:"Amir Nutfullin",nick:"Paranoia",points:0},
+ {id:"arsen",name:"Arsen Dinov",nick:"Dixer1312",points:0},
+ {id:"igor",name:"Igor Grishkin",nick:"J1ksus",points:0}
+];
+
+let saved={};
+try{saved=JSON.parse(localStorage.getItem("sltv_cs2_ranking_v1"))||{};}catch(e){}
+let players=Array.isArray(saved.players)&&saved.players.length? saved.players:initialPlayers;
+let tournaments=Array.isArray(saved.tournaments)?saved.tournaments:[];
+let matches=Array.isArray(saved.matches)?saved.matches:[];
+let isAdmin=false;
+
+function save(){
+ localStorage.setItem("sltv_cs2_ranking_v1",JSON.stringify({players,tournaments,matches}));
+}
+function render(){
+ players.sort((a,b)=>b.points-a.points);
+ document.getElementById("players").innerHTML=players.map((p,i)=>`
+ <tr><td class="rank">${String(i+1).padStart(2,"0")}</td>
+ <td>${escapeHTML(p.name)}</td>
+ <td class="nickname">${escapeHTML(p.nick||"—")}</td>
+ <td class="points">${p.points}</td></tr>`).join("");
+ document.getElementById("tournamentList").innerHTML=tournaments.length?
+ tournaments.map(t=>`<p>🏆 ${escapeHTML(t.name)} <span class="muted">· ${t.levelName}</span></p>`).join(""):"Пока турниров нет.";
+ document.getElementById("matchList").innerHTML=matches.length?
+ matches.map(m=>`<p>${escapeHTML(m.winner)} <span class="points">ПОБЕДА</span> над ${escapeHTML(m.loser)} · +${m.winnerPoints} очков</p>`).join(""):"Матчей пока нет.";
+ const opts=players.map(p=>`<option value="${p.id}">${escapeHTML(p.name)} (${escapeHTML(p.nick||"без ника")})</option>`).join("");
+ document.getElementById("winner").innerHTML=opts;
+ document.getElementById("loser").innerHTML=opts;
+ document.getElementById("matchTournament").innerHTML=tournaments.map(t=>`<option value="${t.id}">${escapeHTML(t.name)}</option>`).join("");
+ document.getElementById("adminTournament").style.display=isAdmin?"block":"none";
+ document.getElementById("adminMatch").style.display=isAdmin?"block":"none";
+ document.getElementById("adminStatus").textContent=isAdmin?"Режим администратора":"Режим просмотра";
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showTab(id,btn){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ btn.classList.add("active");
+}
+function login(){
+ if(document.getElementById("adminPass").value==="SLTV2026"){
+  isAdmin=true;render();alert("Вход выполнен");
+ }else alert("Неверный пароль");
+}
+function logout(){isAdmin=false;render();}
+function addTournament(){
+ if(!isAdmin)return;
+ const name=document.getElementById("tName").value.trim();
+ const level=document.getElementById("tLevel");
+ if(!name)return alert("Введите название турнира");
+ tournaments.push({id:Date.now(),name,level:Number(level.value),levelName:level.options[level.selectedIndex].text});
+ document.getElementById("tName").value="";
+ save();render();
+}
+function addMatch(){
+ if(!isAdmin)return;
+ const w=document.getElementById("winner").value;
+ const l=document.getElementById("loser").value;
+ const tid=Number(document.getElementById("matchTournament").value);
+ if(w===l)return alert("Выберите разных игроков");
+ const t=tournaments.find(x=>x.id===tid);
+ if(!t)return alert("Сначала создайте турнир");
+ const winner=players.find(p=>p.id===w);
+ const loser=players.find(p=>p.id===l);
+ const strength=Math.max(.75,Math.min(1.5,1+(loser.points-winner.points)/200));
+ const winPoints=Math.round((5+20*strength)*t.level);
+ const losePoints=Math.round(5*t.level);
+ winner.points+=winPoints;
+ loser.points+=losePoints;
+ matches.push({winner:winner.name,loser:loser.name,winnerPoints:winPoints});
+ save();render();
+}
+function exportData(){
+ const data=JSON.stringify({players,tournaments,matches},null,2);
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+ a.download="SLTV-backup.json";a.click();
+ URL.revokeObjectURL(a.href);
+}
+save();
+render();
+</script>
+</body>
+</html>
 
