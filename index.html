@@ -103,3 +103,75 @@ document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.strin
 document.getElementById('resetData').onclick=()=>{if(confirm('Удалить все турниры и матчи? Игроки и стартовый рейтинг останутся.')){data.events=[];data.matches=[];save()}};
 render();
 </script></body></html>
+{
+  "players": [
+    {
+      "id": "leonid",
+      "name": "Leonid Gilmanov",
+      "nick": "younzed"
+    },
+    {
+      "id": "rustam",
+      "name": "Rustam Nasretdinov",
+      "nick": ""
+    },
+    {
+      "id": "alex",
+      "name": "Aleksandr Tokarev",
+      "nick": "s3nn1k"
+    },
+    {
+      "id": "amir",
+      "name": "Amir Nutfullin",
+      "nick": "Paranoia"
+    },
+    {
+      "id": "arsen",
+      "name": "Arsen Dinov",
+      "nick": "Dixer1312"
+    },
+    {
+      "id": "igor",
+      "name": "Igor Grishkin",
+      "nick": "J1ksus"
+    }
+  ],
+  "events": [
+    {
+      "id": "e1796896971822",
+      "name": "РўРћР’РђР РР©Р•Р’РЎРљРР™ РњРђРўР§ #1",
+      "format": "Single Elimination",
+      "date": "2026-12-10",
+      "tier": 1
+    },
+    {
+      "id": "e1797402551656",
+      "name": "РўРћР’РђР РР©Р•Р’РЎРљРР™ РњРђРўР§ #2",
+      "format": "Single Elimination",
+      "date": "2026-12-16",
+      "tier": 1
+    }
+  ],
+  "matches": [
+    {
+      "id": "m1796896998714",
+      "eventId": "e1796896971822",
+      "a": "leonid",
+      "b": "alex",
+      "sa": 9,
+      "sb": 7,
+      "date": "",
+      "note": "Inferno"
+    },
+    {
+      "id": "m1797402596194",
+      "eventId": "e1796896971822",
+      "a": "alex",
+      "b": "arsen",
+      "sa": 2,
+      "sb": 0,
+      "date": "2026-12-16",
+      "note": "Mirage Nuke"
+    }
+  ]
+}
